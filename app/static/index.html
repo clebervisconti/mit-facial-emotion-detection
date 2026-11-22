@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Aperture · Facial emotion detection</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@360;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="app">
+    <aside class="rail">
+      <div class="brand">
+        <span class="mark" aria-hidden="true"></span>
+        <div>
+          <strong>Aperture</strong>
+          <em>MIT capstone</em>
+        </div>
+      </div>
+      <nav>
+        <button type="button" data-go="detect">Detect</button>
+        <button type="button" data-go="dataset">Dataset</button>
+        <button type="button" data-go="models">Models</button>
+        <button type="button" data-go="architecture">Architecture</button>
+        <button type="button" data-go="definitions">Definitions</button>
+        <button type="button" data-go="configuration">Configuration</button>
+        <button type="button" data-go="resources">Resources</button>
+        <button type="button" data-go="brief">Brief</button>
+      </nav>
+      <p class="rail-note">Expressions, not diagnoses. A resting face is not a verdict.</p>
+    </aside>
+    <main class="stage">
+      <p class="eyebrow" id="eyebrow"></p>
+      <h1 id="title"></h1>
+      <p class="lede" id="lede"></p>
+
+      <section class="panel" id="panel-detect">
+        <div class="grid-2">
+          <div class="card">
+            <div class="row">
+              <button type="button" class="btn" id="camera-btn">Start camera</button>
+              <label class="ghost file">Upload<input id="upload" type="file" accept="image/*" hidden></label>
+              <select id="model-select" aria-label="Model"></select>
+            </div>
+            <div class="frame" style="margin-top:14px">
+              <span class="live" id="live"><i></i> Live</span>
+              <video id="video" playsinline muted></video>
+              <img id="still" alt="" hidden>
+              <canvas id="overlay"></canvas>
+            </div>
+            <p class="muted" id="frame-note">The score is computed on a 48×48 crop of the detected face, in the channel layout the chosen model was trained on.</p>
+            <div>
+              <p class="muted" style="margin-bottom:4px">Or classify a face from the test folder.</p>
+              <div class="thumbs" id="test-thumbs"></div>
+            </div>
+          </div>
+          <div class="card" id="readout">
+            <p class="muted" id="readout-kicker">Waiting for a frame</p>
+            <div class="emotion" id="emotion">—</div>
+            <div class="score" id="confidence"></div>
+            <div class="bars" id="bars"></div>
+            <div id="banner"></div>
+            <div class="meta" id="meta"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-dataset">
+        <div class="card">
+          <h2>What the folders actually contain</h2>
+          <div class="stats" id="split-stats"></div>
+          <div class="chart" id="share-chart"></div>
+          <p>The bar is that class's share of the training folder. The figures beside it are the share inside train, validation, and test. Training is nearly even, with surprise a little lower. Validation is happy-heavy. Test is even and only 32 images wide, which is why it cannot pick the model.</p>
+          <img class="mean" id="mean-faces" alt="Average training face for each emotion" src="/api/mean-faces.png">
+          <p class="muted">Mean training face, scaled with nearest-neighbor so the 48×48 grid stays honest. Happy keeps a lighter mouth. Surprise keeps a dark open mouth. Sad and neutral nearly match.</p>
+          <div class="class-grid" id="class-notes"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-models">
+        <div class="card">
+          <h2>Every network, on the same rule</h2>
+          <p id="models-pending" class="muted">The comparison appears after the notebook finishes training.</p>
+          <div id="models-body" hidden>
+            <div class="chart" id="model-bars"></div>
+            <div style="overflow:auto"><table id="model-table"></table></div>
+            <h3>Training curves</h3>
+            <div class="row">
+              <select id="curve-select" aria-label="Curve model"></select>
+              <span class="muted">Axis is accuracy. The dot is the restored validation epoch.</span>
+            </div>
+            <div id="curve"></div>
+            <h3>Confusion matrix</h3>
+            <div class="row">
+              <button type="button" class="ghost" id="cm-val">Validation</button>
+              <button type="button" class="ghost" id="cm-test">Test</button>
+            </div>
+            <div id="confusion"></div>
+            <p class="muted" id="cm-note"></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-architecture">
+        <div class="card">
+          <h2>From a frame to a deferral</h2>
+          <div class="steps">
+            <div class="step"><b>01</b> A camera frame or an upload. The picture is not the model input.</div>
+            <div class="step"><b>02</b> A frontal-face detector crops the person. If it finds no face, the whole frame is scored and marked unreliable.</div>
+            <div class="step"><b>03</b> The crop is resized to 48×48 in the model's channel count. Preprocessing is inside the saved network.</div>
+            <div class="step"><b>04</b> Softmax over happy, sad, neutral, and surprise. A thin margin asks a person to decide.</div>
+          </div>
+          <h3>Why a convolutional network</h3>
+          <p>A smile is a neighborhood of pixels, and that neighborhood is not always in the same place. Convolution reuses one mouth-corner filter across the crop. A flat network on 2,304 gray values would relearn that pattern at every position and overfit 15,000 faces.</p>
+          <h3>Why the proposed file looks the way it does</h3>
+          <p id="arch-blurb">The notebook compares a two-layer floor, a wider three-block network, frozen VGG16, ResNet50 v2, EfficientNetB0, and a five-block grayscale network. Selection uses validation accuracy. Models within one point are tied, and a tie prefers grayscale trained on these faces.</p>
+          <h3 id="layer-heading">Layers in the selected file</h3>
+          <div id="layers"></div>
+          <h3>Training path</h3>
+          <p>Folder loaders cache the pixels. Augmentation — flip, about ±11° rotation, ±8% zoom and shift, mild contrast — sits inside the model and switches off at inference. Adam, balanced class weights, early stopping on validation accuracy, and a learning rate that halves when validation loss stalls are shared, so the comparison is the architecture.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-definitions">
+        <div class="card">
+          <h2>Terms used in the notebook</h2>
+          <dl class="defs" id="glossary"></dl>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-configuration">
+        <div class="card">
+          <h2>The run configuration</h2>
+          <p class="muted">These are the settings the notebook used. They are stored in <code>models/report.json</code> after training.</p>
+          <div id="config"></div>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-resources">
+        <div class="card">
+          <h2>Sources</h2>
+          <div class="links">
+            <a href="https://arxiv.org/abs/1307.0414" target="_blank" rel="noreferrer">Goodfellow et al., Challenges in Representation Learning: A Facial Expression Recognition Challenge (FER2013)</a>
+            <a href="https://arxiv.org/abs/1409.1556" target="_blank" rel="noreferrer">Simonyan and Zisserman, Very Deep Convolutional Networks for Large-Scale Image Recognition (VGG)</a>
+            <a href="https://arxiv.org/abs/1603.05027" target="_blank" rel="noreferrer">He et al., Identity Mappings in Deep Residual Networks (ResNet v2)</a>
+            <a href="https://arxiv.org/abs/1905.11946" target="_blank" rel="noreferrer">Tan and Le, EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks</a>
+            <a href="https://keras.io/api/applications/" target="_blank" rel="noreferrer">Keras applications — the backbones and their preprocessing contracts</a>
+            <a href="https://www.tensorflow.org/tutorials/images/transfer_learning" target="_blank" rel="noreferrer">TensorFlow transfer learning guide</a>
+            <a href="https://docs.opencv.org/4.x/db/d28/tutorial_cascade_classifier.html" target="_blank" rel="noreferrer">OpenCV cascade classifier, the Viola–Jones face detector used in the studio</a>
+          </div>
+          <h3>In this project</h3>
+          <p>The graded write-up is <code>Facial_Emotion_Detection_Solution.html</code> at the project root. The same prose is in the Brief once the notebook has been executed. Start the studio with <code>./run.sh</code> from the project folder.</p>
+          <p>The 55% figure quoted in the course brief comes from Albert Mehrabian's work on liking and attitude, not from a measurement that 55% of all communication is facial. It is a reason to model the face. It is not a performance target.</p>
+        </div>
+      </section>
+
+      <section class="panel" id="panel-brief">
+        <div class="card prose" id="brief">
+          <p class="muted">The executive summary, the solution argument, and the implementation recommendations are written from the training report so they match the notebook.</p>
+        </div>
+      </section>
+    </main>
+  </div>
+  <script src="/static/app.js?v=5"></script>
+</body>
+</html>
