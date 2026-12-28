@@ -13333,7 +13333,7 @@ Dataset: data/Facial_emotion_images
 </div><div class="inner_cell">
 <div class="text_cell_render border-box-sizing rendered_html">
 <h2 id="Visualizing-our-Classes">Visualizing our Classes<a class="anchor-link" href="#Visualizing-our-Classes">¶</a></h2><p>Each class is a folder of 48×48 faces. The question to answer while looking is which cue a person could use to separate that class from the other three, and which images would fool that rule.</p>
-<p>Eight training faces are shown for each class, then the pixel-average face. The average is a useful check: if two class averages look the same, the model will have to live on small differences and will confuse those two labels.</p>
+<p>Individual training faces are not published with this notebook. Preview crops used to live in <code>samples/</code>, and the executed notebook used to show the first eight training images of each class. Those portraits were removed. The pixel-average face is still shown: if two class averages look the same, the model will have to live on small differences and will confuse those two labels.</p>
 </div>
 </div>
 </div>
@@ -13356,15 +13356,10 @@ Dataset: data/Facial_emotion_images
     <span class="n">plt</span><span class="o">.</span><span class="n">close</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
 
 <span class="k">def</span><span class="w"> </span><span class="nf">show_examples</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">n</span><span class="o">=</span><span class="mi">8</span><span class="p">):</span>
-<span class="w">    </span><span class="sd">"""Show n training faces for one emotion, nearest-neighbor scaled so the 48×48 pixels stay visible."""</span>
-    <span class="n">paths</span> <span class="o">=</span> <span class="n">list_images</span><span class="p">(</span><span class="n">DATA</span> <span class="o">/</span> <span class="s2">"train"</span> <span class="o">/</span> <span class="n">label</span><span class="p">)[:</span><span class="n">n</span><span class="p">]</span>
-    <span class="n">fig</span><span class="p">,</span> <span class="n">axes</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="n">n</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mf">1.45</span> <span class="o">*</span> <span class="n">n</span><span class="p">,</span> <span class="mf">2.15</span><span class="p">))</span>
-    <span class="k">for</span> <span class="n">ax</span><span class="p">,</span> <span class="n">path</span> <span class="ow">in</span> <span class="nb">zip</span><span class="p">(</span><span class="n">axes</span><span class="p">,</span> <span class="n">paths</span><span class="p">):</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">imshow</span><span class="p">(</span><span class="n">np</span><span class="o">.</span><span class="n">asarray</span><span class="p">(</span><span class="n">Image</span><span class="o">.</span><span class="n">open</span><span class="p">(</span><span class="n">path</span><span class="p">)</span><span class="o">.</span><span class="n">convert</span><span class="p">(</span><span class="s2">"L"</span><span class="p">)),</span> <span class="n">cmap</span><span class="o">=</span><span class="s2">"gray"</span><span class="p">,</span> <span class="n">vmin</span><span class="o">=</span><span class="mi">0</span><span class="p">,</span> <span class="n">vmax</span><span class="o">=</span><span class="mi">255</span><span class="p">,</span> <span class="n">interpolation</span><span class="o">=</span><span class="s2">"nearest"</span><span class="p">)</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_xticks</span><span class="p">([])</span>
-        <span class="n">ax</span><span class="o">.</span><span class="n">set_yticks</span><span class="p">([])</span>
-    <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="n">label</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">13</span><span class="p">)</span>
-    <span class="n">show</span><span class="p">(</span><span class="n">fig</span><span class="p">)</span>
+<span class="w">    </span><span class="sd">"""Describe one emotion class without publishing individual faces."""</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"</span><span class="si">{</span><span class="n">label</span><span class="si">}</span><span class="s2">: individual training faces are not shown in this published notebook."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"The course images stay in data/Facial_emotion_images when unpacked locally."</span><span class="p">)</span>
+    <span class="nb">print</span><span class="p">(</span><span class="s2">"Class-mean faces are shown later; those figures are pixel averages."</span><span class="p">)</span>
 
 <span class="n">show_examples</span><span class="p">(</span><span class="s2">"happy"</span><span class="p">)</span>
 </pre></div>
@@ -13375,8 +13370,8 @@ Dataset: data/Facial_emotion_images
 <div class="output">
 <div class="output_area">
 <div class="prompt"></div>
-<div class="output_png output_subarea">
-
+<div class="output_text output_subarea output_stream output_stdout">
+<pre>Individual training faces are not shown in this published notebook. The course dataset stays in data/Facial_emotion_images when unpacked locally. Class-mean faces below are pixel averages, not portraits of one person.</pre>
 </div>
 </div>
 </div>
@@ -13410,8 +13405,8 @@ Dataset: data/Facial_emotion_images
 <div class="output">
 <div class="output_area">
 <div class="prompt"></div>
-<div class="output_png output_subarea">
-
+<div class="output_text output_subarea output_stream output_stdout">
+<pre>Individual training faces are not shown in this published notebook. The course dataset stays in data/Facial_emotion_images when unpacked locally. Class-mean faces below are pixel averages, not portraits of one person.</pre>
 </div>
 </div>
 </div>
@@ -13445,8 +13440,8 @@ Dataset: data/Facial_emotion_images
 <div class="output">
 <div class="output_area">
 <div class="prompt"></div>
-<div class="output_png output_subarea">
-
+<div class="output_text output_subarea output_stream output_stdout">
+<pre>Individual training faces are not shown in this published notebook. The course dataset stays in data/Facial_emotion_images when unpacked locally. Class-mean faces below are pixel averages, not portraits of one person.</pre>
 </div>
 </div>
 </div>
@@ -13480,8 +13475,8 @@ Dataset: data/Facial_emotion_images
 <div class="output">
 <div class="output_area">
 <div class="prompt"></div>
-<div class="output_png output_subarea">
-
+<div class="output_text output_subarea output_stream output_stdout">
+<pre>Individual training faces are not shown in this published notebook. The course dataset stays in data/Facial_emotion_images when unpacked locally. Class-mean faces below are pixel averages, not portraits of one person.</pre>
 </div>
 </div>
 </div>
