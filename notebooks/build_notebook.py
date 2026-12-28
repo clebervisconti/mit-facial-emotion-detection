@@ -236,7 +236,7 @@ print("Dataset:", DATA)
 
 Each class is a folder of 48×48 faces. The question to answer while looking is which cue a person could use to separate that class from the other three, and which images would fool that rule.
 
-Eight training faces are shown for each class, then the pixel-average face. The average is a useful check: if two class averages look the same, the model will have to live on small differences and will confuse those two labels.
+Individual training faces are not published with this notebook. Preview crops used to live in `samples/`, and the executed notebook used to show the first eight training images of each class. Those portraits were removed. The pixel-average face is still shown: if two class averages look the same, the model will have to live on small differences and will confuse those two labels.
 """,
     )
 
@@ -252,15 +252,10 @@ def show(fig):
     plt.close(fig)
 
 def show_examples(label, n=8):
-    """Show n training faces for one emotion, nearest-neighbor scaled so the 48×48 pixels stay visible."""
-    paths = list_images(DATA / "train" / label)[:n]
-    fig, axes = plt.subplots(1, n, figsize=(1.45 * n, 2.15))
-    for ax, path in zip(axes, paths):
-        ax.imshow(np.asarray(Image.open(path).convert("L")), cmap="gray", vmin=0, vmax=255, interpolation="nearest")
-        ax.set_xticks([])
-        ax.set_yticks([])
-    fig.suptitle(label, fontsize=13)
-    show(fig)
+    """Describe one emotion class without publishing individual faces."""
+    print(f"{label}: individual training faces are not shown in this published notebook.")
+    print("The course images stay in data/Facial_emotion_images when unpacked locally.")
+    print("Class-mean faces are shown later; those figures are pixel averages.")
 
 show_examples("happy")
 ''',
