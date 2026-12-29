@@ -4,165 +4,209 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Aperture · Facial emotion detection</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,620&family=Outfit:wght@360;500&display=swap" rel="stylesheet">
+  <meta name="theme-color" content="#1e1e1e" media="(prefers-color-scheme: dark)">
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+  <link rel="icon" href="/static/logos/favicon-dark-512.png" type="image/png">
+  <link rel="preload" href="/static/fonts/D-DIN-Bold.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/static/fonts/Geist-Variable.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    (function () {
+      try {
+        var stored = localStorage.getItem("cs-theme");
+        var theme = stored === "light" || stored === "dark"
+          ? stored
+          : (window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+        document.documentElement.dataset.theme = theme;
+      } catch (error) {
+        document.documentElement.dataset.theme = "dark";
+      }
+    })();
+  </script>
+  <link rel="stylesheet" href="/static/tokens.css">
+  <link rel="stylesheet" href="/static/bundle.css">
   <link rel="stylesheet" href="/static/styles.css">
 </head>
 <body>
-  <div class="app">
-    <aside class="rail">
-      <div class="brand">
-        <span class="mark" aria-hidden="true"></span>
-        <div>
-          <strong>Aperture</strong>
-          <em>MIT capstone</em>
-        </div>
-      </div>
+  <div class="cs-app">
+    <aside class="cs-rail rail" aria-label="Studio">
+      <a class="rail-mark" href="#detect" aria-label="CYBERSPHERE">
+        <img class="logo-on-dark" src="/static/logos/mark-compact-on-dark.svg" alt="" width="28" height="28">
+        <img class="logo-on-light" src="/static/logos/mark-compact-on-light.svg" alt="" width="28" height="28">
+      </a>
       <nav>
-        <button type="button" data-go="detect">Detect</button>
-        <button type="button" data-go="dataset">Dataset</button>
-        <button type="button" data-go="models">Models</button>
-        <button type="button" data-go="architecture">Architecture</button>
-        <button type="button" data-go="definitions">Definitions</button>
-        <button type="button" data-go="configuration">Configuration</button>
-        <button type="button" data-go="resources">Resources</button>
-        <button type="button" data-go="brief">Brief</button>
+        <button type="button" data-go="detect" aria-label="Detect" title="Detect">
+          <svg class="cs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"></path><path d="M17 3h2a2 2 0 0 1 2 2v2"></path><path d="M21 17v2a2 2 0 0 1-2 2h-2"></path><path d="M7 21H5a2 2 0 0 1-2-2v-2"></path><circle cx="12" cy="12" r="1"></circle><path d="M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0"></path></svg>
+        </button>
+        <button type="button" data-go="dataset" aria-label="Dataset" title="Dataset">
+          <svg class="cs-icon" viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="5" rx="9" ry="3"></ellipse><path d="M3 5V19A9 3 0 0 0 21 19V5"></path><path d="M3 12A9 3 0 0 0 21 12"></path></svg>
+        </button>
+        <button type="button" data-go="models" aria-label="Models" title="Models">
+          <svg class="cs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3v16a2 2 0 0 0 2 2h16"></path><path d="m19 9-5 5-4-4-3 3"></path></svg>
+        </button>
+        <button type="button" data-go="architecture" aria-label="Architecture" title="Architecture">
+          <svg class="cs-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="16" y="16" width="6" height="6" rx="1"></rect><rect x="2" y="16" width="6" height="6" rx="1"></rect><rect x="9" y="2" width="6" height="6" rx="1"></rect><path d="M5 16v-3a1 1 0 0 1 1-1h12a1 1 0 0 1 1 1v3"></path><path d="M12 12V8"></path></svg>
+        </button>
+        <button type="button" data-go="definitions" aria-label="Definitions" title="Definitions">
+          <svg class="cs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 16v-4"></path><path d="M12 8h.01"></path></svg>
+        </button>
+        <button type="button" data-go="configuration" aria-label="Configuration" title="Configuration">
+          <svg class="cs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m12 14 4-4"></path><path d="M3.34 19a10 10 0 1 1 17.32 0"></path></svg>
+        </button>
+        <button type="button" data-go="resources" aria-label="Resources" title="Resources">
+          <svg class="cs-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg>
+        </button>
+        <button type="button" data-go="brief" aria-label="Brief" title="Brief">
+          <svg class="cs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"></path><path d="M14 2v5a1 1 0 0 0 1 1h5"></path><path d="M10 9H8"></path><path d="M16 13H8"></path><path d="M16 17H8"></path></svg>
+        </button>
       </nav>
-      <p class="rail-note">Expressions, not diagnoses. A resting face is not a verdict.</p>
     </aside>
-    <main class="stage">
-      <p class="eyebrow" id="eyebrow"></p>
-      <h1 id="title"></h1>
-      <p class="lede" id="lede"></p>
+
+    <main class="cs-app-main stage">
+      <header class="stage-head cs-horizon">
+        <div class="brand-lockup">
+          <img class="logo-on-dark lockup" src="/static/logos/lockup-horizontal-on-dark.svg" alt="CYBERSPHERE" height="24">
+          <img class="logo-on-light lockup" src="/static/logos/lockup-horizontal-on-light.svg" alt="CYBERSPHERE" height="24">
+          <span class="product-name label">Aperture</span>
+          <button type="button" class="cs-btn cs-btn-sm" id="theme-toggle">Light theme</button>
+        </div>
+        <p class="eyebrow" id="eyebrow"></p>
+        <h1 class="heading-2" id="title"></h1>
+        <p class="lede body" id="lede"></p>
+        <p class="rail-note caption">Expressions, not diagnoses. A resting face is not a verdict.</p>
+      </header>
 
       <section class="panel" id="panel-detect">
         <div class="grid-2">
-          <div class="card">
+          <div class="cs-panel card">
             <div class="row">
-              <button type="button" class="btn" id="camera-btn">Start camera</button>
-              <label class="ghost file">Upload<input id="upload" type="file" accept="image/*" hidden></label>
-              <select id="model-select" aria-label="Model"></select>
+              <button type="button" class="cs-btn cs-btn-primary btn" id="camera-btn">Start camera</button>
+              <label class="cs-btn ghost file">Upload<input id="upload" type="file" accept="image/*" hidden></label>
+              <select class="cs-input model-select" id="model-select" aria-label="Model"></select>
             </div>
-            <div class="frame" style="margin-top:14px">
-              <span class="live" id="live"><i></i> Live</span>
+            <div class="frame">
+              <span class="cs-status cs-status-live live" id="live"><i class="cs-dot cs-dot-pulse"></i> Live</span>
               <video id="video" playsinline muted></video>
               <img id="still" alt="" hidden>
               <canvas id="overlay"></canvas>
             </div>
-            <p class="muted" id="frame-note">The score is computed on a 48×48 crop of the detected face, in the channel layout the chosen model was trained on.</p>
+            <p class="muted caption" id="frame-note">The score is computed on a 48×48 crop of the detected face, in the channel layout the chosen model was trained on.</p>
             <div>
-              <p class="muted" style="margin-bottom:4px">Or classify a face from the test folder.</p>
+              <p class="muted caption">Or classify a face from the test folder.</p>
               <div class="thumbs" id="test-thumbs"></div>
             </div>
           </div>
-          <div class="card" id="readout">
-            <p class="muted" id="readout-kicker">Waiting for a frame</p>
-            <div class="emotion" id="emotion">—</div>
-            <div class="score" id="confidence"></div>
+          <div class="cs-ai card" id="readout">
+            <p class="cs-ai-label">
+              <svg class="cs-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20v2"></path><path d="M12 2v2"></path><path d="M17 20v2"></path><path d="M17 2v2"></path><path d="M2 12h2"></path><path d="M2 17h2"></path><path d="M2 7h2"></path><path d="M20 12h2"></path><path d="M20 17h2"></path><path d="M20 7h2"></path><path d="M7 20v2"></path><path d="M7 2v2"></path><rect x="4" y="4" width="16" height="16" rx="2"></rect><rect x="8" y="8" width="8" height="8" rx="1"></rect></svg>
+              Model score
+            </p>
+            <p class="muted caption" id="readout-kicker">Waiting for a frame</p>
+            <div class="emotion stat-m" id="emotion">—</div>
+            <div class="score caption" id="confidence"></div>
             <div class="bars" id="bars"></div>
             <div id="banner"></div>
-            <div class="meta" id="meta"></div>
+            <div class="meta caption" id="meta"></div>
+            <p class="caption sources">Sources: selected network, 48×48 crop, class scores from the saved report.</p>
           </div>
         </div>
       </section>
 
       <section class="panel" id="panel-dataset">
-        <div class="card">
-          <h2>What the folders actually contain</h2>
+        <div class="cs-panel card">
+          <h2 class="heading-3">What the folders actually contain</h2>
           <div class="stats" id="split-stats"></div>
           <div class="chart" id="share-chart"></div>
-          <p>The bar is that class's share of the training folder. The figures beside it are the share inside train, validation, and test. Training is nearly even, with surprise a little lower. Validation is happy-heavy. Test is even and only 32 images wide, which is why it cannot pick the model.</p>
-          <img class="mean" id="mean-faces" alt="Average training face for each emotion" src="/api/mean-faces.png">
-          <p class="muted">Mean training face, scaled with nearest-neighbor so the 48×48 grid stays honest. Happy keeps a lighter mouth. Surprise keeps a dark open mouth. Sad and neutral nearly match.</p>
+          <p class="body">The bar is that class's share of the training folder. The figures beside it are the share inside train, validation, and test. Training is nearly even, with surprise a little lower. Validation is happy-heavy. Test is even and only 32 images wide, which is why it cannot pick the model.</p>
+          <img class="mean" id="mean-faces" alt="Average training face for each emotion" src="/api/mean-faces.png" hidden onload="this.hidden=false" onerror="this.hidden=true">
+          <p class="muted caption">Mean training face, scaled with nearest-neighbor so the 48×48 grid stays honest. Happy keeps a lighter mouth. Surprise keeps a dark open mouth. Sad and neutral nearly match.</p>
           <div class="class-grid" id="class-notes"></div>
         </div>
       </section>
 
       <section class="panel" id="panel-models">
-        <div class="card">
-          <h2>Every network, on the same rule</h2>
-          <p id="models-pending" class="muted">The comparison appears after the notebook finishes training.</p>
+        <div class="cs-panel card">
+          <h2 class="heading-3">Every network, on the same rule</h2>
+          <p id="models-pending" class="muted body">The comparison appears after the notebook finishes training.</p>
           <div id="models-body" hidden>
             <div class="chart" id="model-bars"></div>
-            <div style="overflow:auto"><table id="model-table"></table></div>
-            <h3>Training curves</h3>
+            <div class="cs-table-wrap"><table class="cs-table" id="model-table"></table></div>
+            <h3 class="title-s">Training curves</h3>
             <div class="row">
-              <select id="curve-select" aria-label="Curve model"></select>
-              <span class="muted">Axis is accuracy. The dot is the restored validation epoch.</span>
+              <select class="cs-input model-select" id="curve-select" aria-label="Curve model"></select>
+              <span class="muted caption">Axis is accuracy. The dot is the restored validation epoch.</span>
             </div>
             <div id="curve"></div>
-            <h3>Confusion matrix</h3>
+            <h3 class="title-s">Confusion matrix</h3>
             <div class="row">
-              <button type="button" class="ghost" id="cm-val">Validation</button>
-              <button type="button" class="ghost" id="cm-test">Test</button>
+              <button type="button" class="cs-btn ghost" id="cm-val">Validation</button>
+              <button type="button" class="cs-btn ghost" id="cm-test">Test</button>
             </div>
             <div id="confusion"></div>
-            <p class="muted" id="cm-note"></p>
+            <p class="muted caption" id="cm-note"></p>
           </div>
         </div>
       </section>
 
       <section class="panel" id="panel-architecture">
-        <div class="card">
-          <h2>From a frame to a deferral</h2>
+        <div class="cs-panel card">
+          <h2 class="heading-3">From a frame to a deferral</h2>
           <div class="steps">
-            <div class="step"><b>01</b> A camera frame or an upload. The picture is not the model input.</div>
-            <div class="step"><b>02</b> A frontal-face detector crops the person. If it finds no face, the whole frame is scored and marked unreliable.</div>
-            <div class="step"><b>03</b> The crop is resized to 48×48 in the model's channel count. Preprocessing is inside the saved network.</div>
-            <div class="step"><b>04</b> Softmax over happy, sad, neutral, and surprise. A thin margin asks a person to decide.</div>
+            <div class="step"><b class="stat-m">01</b> A camera frame or an upload. The picture is not the model input.</div>
+            <div class="step"><b class="stat-m">02</b> A frontal-face detector crops the person. If it finds no face, the whole frame is scored and marked unreliable.</div>
+            <div class="step"><b class="stat-m">03</b> The crop is resized to 48×48 in the model's channel count. Preprocessing is inside the saved network.</div>
+            <div class="step"><b class="stat-m">04</b> Softmax over happy, sad, neutral, and surprise. A thin margin asks a person to decide.</div>
           </div>
-          <h3>Why a convolutional network</h3>
-          <p>A smile is a neighborhood of pixels, and that neighborhood is not always in the same place. Convolution reuses one mouth-corner filter across the crop. A flat network on 2,304 gray values would relearn that pattern at every position and overfit 15,000 faces.</p>
-          <h3>Why the proposed file looks the way it does</h3>
-          <p id="arch-blurb">The notebook compares a two-layer floor, a wider three-block network, frozen VGG16, ResNet50 v2, EfficientNetB0, and a five-block grayscale network. Selection uses validation accuracy. Models within one point are tied, and a tie prefers grayscale trained on these faces.</p>
-          <h3 id="layer-heading">Layers in the selected file</h3>
+          <h3 class="title-s">Why a convolutional network</h3>
+          <p class="body">A smile is a neighborhood of pixels, and that neighborhood is not always in the same place. Convolution reuses one mouth-corner filter across the crop. A flat network on 2,304 gray values would relearn that pattern at every position and overfit 15,000 faces.</p>
+          <h3 class="title-s">Why the proposed file looks the way it does</h3>
+          <p class="body" id="arch-blurb">The notebook compares a two-layer floor, a wider three-block network, frozen VGG16, ResNet50 v2, EfficientNetB0, and a five-block grayscale network. Selection uses validation accuracy. Models within one point are tied, and a tie prefers grayscale trained on these faces.</p>
+          <h3 class="title-s" id="layer-heading">Layers in the selected file</h3>
           <div id="layers"></div>
-          <h3>Training path</h3>
-          <p>Folder loaders cache the pixels. Augmentation — flip, about ±11° rotation, ±8% zoom and shift, mild contrast — sits inside the model and switches off at inference. Adam, balanced class weights, early stopping on validation accuracy, and a learning rate that halves when validation loss stalls are shared, so the comparison is the architecture.</p>
+          <h3 class="title-s">Training path</h3>
+          <p class="body">Folder loaders cache the pixels. Augmentation — flip, about ±11° rotation, ±8% zoom and shift, mild contrast — sits inside the model and switches off at inference. Adam, balanced class weights, early stopping on validation accuracy, and a learning rate that halves when validation loss stalls are shared, so the comparison is the architecture.</p>
         </div>
       </section>
 
       <section class="panel" id="panel-definitions">
-        <div class="card">
-          <h2>Terms used in the notebook</h2>
+        <div class="cs-panel card">
+          <h2 class="heading-3">Terms used in the notebook</h2>
           <dl class="defs" id="glossary"></dl>
         </div>
       </section>
 
       <section class="panel" id="panel-configuration">
-        <div class="card">
-          <h2>The run configuration</h2>
-          <p class="muted">These are the settings the notebook used. They are stored in <code>models/report.json</code> after training.</p>
+        <div class="cs-panel card">
+          <h2 class="heading-3">The run configuration</h2>
+          <p class="muted caption">These are the settings the notebook used. They are stored in <code class="mono">models/report.json</code> after training.</p>
           <div id="config"></div>
         </div>
       </section>
 
       <section class="panel" id="panel-resources">
-        <div class="card">
-          <h2>Sources</h2>
+        <div class="cs-panel card">
+          <h2 class="heading-3">Sources</h2>
           <div class="links">
-            <a href="https://arxiv.org/abs/1307.0414" target="_blank" rel="noreferrer">Goodfellow et al., Challenges in Representation Learning: A Facial Expression Recognition Challenge (FER2013)</a>
-            <a href="https://arxiv.org/abs/1409.1556" target="_blank" rel="noreferrer">Simonyan and Zisserman, Very Deep Convolutional Networks for Large-Scale Image Recognition (VGG)</a>
-            <a href="https://arxiv.org/abs/1603.05027" target="_blank" rel="noreferrer">He et al., Identity Mappings in Deep Residual Networks (ResNet v2)</a>
-            <a href="https://arxiv.org/abs/1905.11946" target="_blank" rel="noreferrer">Tan and Le, EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks</a>
-            <a href="https://keras.io/api/applications/" target="_blank" rel="noreferrer">Keras applications — the backbones and their preprocessing contracts</a>
-            <a href="https://www.tensorflow.org/tutorials/images/transfer_learning" target="_blank" rel="noreferrer">TensorFlow transfer learning guide</a>
-            <a href="https://docs.opencv.org/4.x/db/d28/tutorial_cascade_classifier.html" target="_blank" rel="noreferrer">OpenCV cascade classifier, the Viola–Jones face detector used in the studio</a>
+            <a class="cs-link" href="https://arxiv.org/abs/1307.0414" target="_blank" rel="noreferrer">Goodfellow et al., Challenges in Representation Learning: A Facial Expression Recognition Challenge (FER2013)</a>
+            <a class="cs-link" href="https://arxiv.org/abs/1409.1556" target="_blank" rel="noreferrer">Simonyan and Zisserman, Very Deep Convolutional Networks for Large-Scale Image Recognition (VGG)</a>
+            <a class="cs-link" href="https://arxiv.org/abs/1603.05027" target="_blank" rel="noreferrer">He et al., Identity Mappings in Deep Residual Networks (ResNet v2)</a>
+            <a class="cs-link" href="https://arxiv.org/abs/1905.11946" target="_blank" rel="noreferrer">Tan and Le, EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks</a>
+            <a class="cs-link" href="https://keras.io/api/applications/" target="_blank" rel="noreferrer">Keras applications — the backbones and their preprocessing contracts</a>
+            <a class="cs-link" href="https://www.tensorflow.org/tutorials/images/transfer_learning" target="_blank" rel="noreferrer">TensorFlow transfer learning guide</a>
+            <a class="cs-link" href="https://docs.opencv.org/4.x/db/d28/tutorial_cascade_classifier.html" target="_blank" rel="noreferrer">OpenCV cascade classifier, the Viola–Jones face detector used in the studio</a>
           </div>
-          <h3>In this project</h3>
-          <p>The graded write-up is <code>Facial_Emotion_Detection_Solution.html</code> at the project root. The same prose is in the Brief once the notebook has been executed. Start the studio with <code>./run.sh</code> from the project folder.</p>
-          <p>The 55% figure quoted in the course brief comes from Albert Mehrabian's work on liking and attitude, not from a measurement that 55% of all communication is facial. It is a reason to model the face. It is not a performance target.</p>
+          <h3 class="title-s">In this project</h3>
+          <p class="body">The graded write-up is <code class="mono">Facial_Emotion_Detection_Solution.html</code> at the project root. The same prose is in the Brief once the notebook has been executed. Start the studio with <code class="mono">./run.sh</code> from the project folder.</p>
+          <p class="body">The 55% figure quoted in the course brief comes from Albert Mehrabian's work on liking and attitude, not from a measurement that 55% of all communication is facial. It is a reason to model the face. It is not a performance target.</p>
         </div>
       </section>
 
       <section class="panel" id="panel-brief">
-        <div class="card prose" id="brief">
-          <p class="muted">The executive summary, the solution argument, and the implementation recommendations are written from the training report so they match the notebook.</p>
+        <div class="cs-panel card prose" id="brief">
+          <p class="muted body">The executive summary, the solution argument, and the implementation recommendations are written from the training report so they match the notebook.</p>
         </div>
       </section>
     </main>
   </div>
-  <script src="/static/app.js?v=5"></script>
+  <script src="/static/app.js?v=7"></script>
 </body>
 </html>

@@ -1,0 +1,274 @@
+/* CYBERSPHERE v4 "Signal Color" (rev. 2026-12-29): generated from tokens.json. Do not edit by hand. */
+@font-face{font-family:"D-DIN";src:url("fonts/D-DIN-Regular.woff2") format("woff2");font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:"D-DIN";src:url("fonts/D-DIN-Italic.woff2") format("woff2");font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:"D-DIN";src:url("fonts/D-DIN-Bold.woff2") format("woff2");font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("fonts/Geist-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+@font-face{font-family:"Geist";src:url("fonts/Geist-Italic-Variable.woff2") format("woff2");font-weight:100 900;font-style:italic;font-display:swap}
+@font-face{font-family:"Geist Mono";src:url("fonts/GeistMono-Variable.woff2") format("woff2");font-weight:100 900;font-style:normal;font-display:swap}
+:root {
+  --font-display: "D-DIN", "DIN Alternate", Bahnschrift, "Arial Narrow", Arial, sans-serif;
+  --font-sans: Geist, "SF Pro Text", -apple-system, system-ui, "Segoe UI", Arial, sans-serif;
+  --font-mono: "Geist Mono", "SF Mono", ui-monospace, Menlo, Consolas, monospace;
+  --space-half: 2px;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --space-32: 128px;
+  --space-40: 160px;
+  --opacity-ghost: 0.1;
+  --opacity-disabled: 0.4;
+  --opacity-scrim: 0.5;
+  --opacity-scrim-strong: 0.8;
+  --duration-instant: 100ms;
+  --duration-fast: 160ms;
+  --duration-base: 240ms;
+  --duration-slow: 400ms;
+  --duration-cinematic: 800ms;
+  --ease-standard: cubic-bezier(0.2, 0, 0, 1);
+  --ease-enter: cubic-bezier(0, 0, 0.2, 1);
+  --ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --ease-linear: linear;
+  --bp-sm: 600px;
+  --bp-md: 960px;
+  --bp-lg: 1280px;
+  --bp-xl: 1500px;
+  --container-max: 1440px;
+  --text-max: 680px;
+  --nav-height: 72px;
+  --tap-min: 44px;
+  --stroke-hairline: 1px;
+  --stroke-icon: 1.5px;
+  --stroke-focus: 2px;
+  --radius-0: 0;
+  --radius-xs: 4px;
+  --radius-sm: 8px;
+  --radius-md: 16px;
+  --radius-lg: 24px;
+  --radius-pill: 9999px;
+  --blur-glass: 24px;
+  --blur-horizon: 6px;
+  /* Verde Ascensão ramp (v4, hue 109°, active for --ion & Horizons) + Verde Signal ramp (status-success & highlight-signal) */
+  --verde-raw: #28d600;
+  --verde-ascensao-100: #d8ffce;
+  --verde-ascensao-200: #8cff70;
+  --verde-ascensao-300: #5ce83a;
+  --verde-ascensao-400: #28d600;
+  --verde-ascensao-500: #1fa800;
+  --verde-ascensao-600: #167800;
+  --verde-ascensao-700: #0e5200;
+  --verde-300: #4ae86a;
+  --verde-400: #36d65b;
+  --verde-500: #1fb848;
+  --verde-600: #127536;
+  --verde-700: #0e5a24;
+}
+:root, [data-theme="dark"] {
+  --white: #ffffff;
+  --spectral: #f0f0fa;
+  --gray-25: #f7f7fc;
+  --gray-50: #ebebf4;
+  --gray-100: #dfdfe8;
+  --gray-200: #c6c7d0;
+  --gray-300: #a2a3ac;
+  --gray-400: #90919a;
+  --gray-500: #60616a;
+  --gray-600: #45464d;
+  --gray-700: #3f4047;
+  --gray-750: #34343a;
+  --gray-800: #2c2c30;
+  --gray-850: #28282c;
+  --gray-900: #242426;
+  --gray-950: #1e1e1e;
+  --black: #1e1e1e;
+  --bg: var(--black);
+  --bg-app: #1e1e1e;
+  --bg-subtle: var(--gray-900);
+  --bg-muted: var(--gray-800);
+  --bg-emphasis: var(--gray-750);
+  --bg-raised: #28282c;
+  --bg-inverse: var(--spectral);
+  --glass: #ffffff09;
+  --glass-strong: #ffffff12;
+  --glass-highlight: #ffffff17;
+  --scrim: #1e1e1e80;
+  --scrim-strong: #1e1e1ecc;
+  --line-subtle: #f0f0fa14;
+  --line: #f0f0fa1f;
+  --line-strong: #f0f0fa42;
+  --text: var(--spectral);
+  --text-strong: var(--white);
+  --text-secondary: var(--gray-300);
+  --text-tertiary: var(--gray-400);
+  --text-disabled: var(--gray-600);
+  --text-inverse: var(--black);
+  --text-on-media: var(--spectral);
+  --action-primary: var(--bg-inverse);
+  --action-primary-hover: var(--white);
+  --focus: var(--white);
+  --selection: #f0f0fa40;
+  --status-critical: #ff6b6b;
+  --status-critical-subtle: #ff6b6b1f;
+  --status-warning: #f2b035;
+  --status-warning-subtle: #f2b0351f;
+  --status-success: #36d65b;
+  --status-success-subtle: #36d65b1f;
+  --status-success-legacy: #3dd6b8;
+  --status-info: #7ab0ff;
+  --status-info-subtle: #7ab0ff1f;
+  --highlight-signal: var(--verde-300);
+  --highlight-signal-subtle: #4ae86a1f;
+  --pair-warm: #ff7a45;
+  --pair-warm-subtle: #ff7a451f;
+  --pair-cold: #38b6ff;
+  --pair-cold-subtle: #38b6ff1f;
+  --pair-near: var(--pair-cold);
+  --pair-far: var(--pair-warm);
+  --cat-1: var(--spectral);
+  --cat-2: var(--pair-cold);
+  --cat-3: var(--verde-400);
+  --cat-4: var(--pair-warm);
+  --ion: #28d600;
+  --ion-subtle: #28d6001f;
+  --horizon-core: #8cff7052;
+  --horizon-halo: #28d60024;
+  --horizon-arc: #d8ffcee6;
+  --ion-horizon-core: #28d60066;
+  --ion-horizon-arc: #5ce83af2;
+  --data-1: var(--white);
+  --data-2: var(--gray-300);
+  --data-3: var(--gray-500);
+  --data-4: var(--gray-700);
+  --data-grid: var(--line-subtle);
+  --shadow-none: none;
+  --shadow-glass: inset 0 1px 0 #ffffff17;
+  --shadow-overlay: 0 0 0 1px #f0f0fa1f, 0 32px 80px #1e1e1eb3;
+  --shadow-ion: 0 0 0 6px #28d6001f;
+  --focus-ring: 0 0 0 2px #1e1e1e, 0 0 0 4px #ffffff;
+  color-scheme: dark;
+}
+[data-theme="light"] {
+  --white: #ffffff;
+  --spectral: #f0f0fa;
+  --gray-25: #f7f7fc;
+  --gray-50: #ebebf4;
+  --gray-100: #dfdfe8;
+  --gray-200: #c6c7d0;
+  --gray-300: #a2a3ac;
+  --gray-400: #90919a;
+  --gray-500: #60616a;
+  --gray-600: #45464d;
+  --gray-700: #3f4047;
+  --gray-750: #34343a;
+  --gray-800: #2c2c30;
+  --gray-850: #28282c;
+  --gray-900: #242426;
+  --gray-950: #1e1e1e;
+  --black: #1e1e1e;
+  --bg: var(--white);
+  --bg-app: #fafafc;
+  --bg-subtle: var(--gray-25);
+  --bg-muted: var(--gray-50);
+  --bg-emphasis: var(--gray-100);
+  --bg-raised: #ffffff;
+  --bg-inverse: var(--black);
+  --glass: #1e1e1e08;
+  --glass-strong: #1e1e1e12;
+  --glass-highlight: #ffffffe6;
+  --scrim: #1e1e1e80;
+  --scrim-strong: #1e1e1ecc;
+  --line-subtle: #1e1e1e12;
+  --line: #1e1e1e1a;
+  --line-strong: #1e1e1e3d;
+  --text: var(--gray-950);
+  --text-strong: var(--black);
+  --text-secondary: var(--gray-600);
+  --text-tertiary: var(--gray-500);
+  --text-disabled: var(--gray-200);
+  --text-inverse: var(--spectral);
+  --text-on-media: var(--spectral);
+  --action-primary: var(--bg-inverse);
+  --action-primary-hover: var(--gray-750);
+  --focus: var(--black);
+  --selection: #1e1e1e26;
+  --status-critical: #c2262e;
+  --status-critical-subtle: #c2262e14;
+  --status-warning: #8a5a00;
+  --status-warning-subtle: #8a5a0014;
+  --status-success: #127536;
+  --status-success-subtle: #12753614;
+  --status-success-legacy: #00715f;
+  --status-info: #2459c7;
+  --status-info-subtle: #2459c714;
+  --highlight-signal: var(--verde-600);
+  --highlight-signal-subtle: #12753614;
+  --pair-warm: #c8431b;
+  --pair-warm-subtle: #c8431b14;
+  --pair-cold: #0e65a8;
+  --pair-cold-subtle: #0e65a814;
+  --pair-near: var(--pair-cold);
+  --pair-far: var(--pair-warm);
+  --cat-1: var(--gray-950);
+  --cat-2: var(--pair-cold);
+  --cat-3: var(--verde-600);
+  --cat-4: var(--pair-warm);
+  --ion: #167800;
+  --ion-subtle: #16780014;
+  --horizon-core: #28d60038;
+  --horizon-halo: #28d60014;
+  --horizon-arc: #1678008c;
+  --ion-horizon-core: #1678004d;
+  --ion-horizon-arc: #167800b3;
+  --data-1: var(--black);
+  --data-2: var(--gray-600);
+  --data-3: var(--gray-400);
+  --data-4: var(--gray-100);
+  --data-grid: var(--line-subtle);
+  --shadow-none: none;
+  --shadow-glass: inset 0 1px 0 #ffffffe6, 0 1px 2px #1e1e1e0d;
+  --shadow-overlay: 0 0 0 1px #1e1e1e1a, 0 24px 60px #1e1e1e26;
+  --shadow-ion: 0 0 0 6px #16780014;
+  --focus-ring: 0 0 0 2px #ffffff, 0 0 0 4px #1e1e1e;
+  color-scheme: light;
+}
+.display-xxl { font-family: var(--font-display); font-size: 136px; line-height: 122px; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }
+.display-xl { font-family: var(--font-display); font-size: 104px; line-height: 96px; font-weight: 700; letter-spacing: -0.01em; text-transform: uppercase; }
+.display-l { font-family: var(--font-display); font-size: 64px; line-height: 60px; font-weight: 700; letter-spacing: 0; text-transform: uppercase; }
+.heading-1 { font-family: var(--font-display); font-size: 48px; line-height: 46px; font-weight: 700; letter-spacing: 0.005em; text-transform: uppercase; }
+.heading-2 { font-family: var(--font-display); font-size: 36px; line-height: 36px; font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase; }
+.heading-3 { font-family: var(--font-sans); font-size: 24px; line-height: 30px; font-weight: 500; letter-spacing: -0.02em; }
+.subhead { font-family: var(--font-sans); font-size: 20px; line-height: 30px; font-weight: 400; letter-spacing: -0.01em; }
+.eyebrow { font-family: var(--font-sans); font-size: 14px; line-height: 20px; font-weight: 500; letter-spacing: 0; }
+.button { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 500; letter-spacing: 0; }
+.label { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 500; letter-spacing: 0; }
+.micro { font-family: var(--font-sans); font-size: 11px; line-height: 14px; font-weight: 400; letter-spacing: 0.01em; }
+.stat-xl { font-family: var(--font-sans); font-size: 120px; line-height: 108px; font-weight: 200; letter-spacing: -0.06em; font-variant-numeric: tabular-nums; }
+.stat-l { font-family: var(--font-sans); font-size: 72px; line-height: 72px; font-weight: 200; letter-spacing: -0.05em; font-variant-numeric: tabular-nums; }
+.stat-m { font-family: var(--font-sans); font-size: 44px; line-height: 46px; font-weight: 250; letter-spacing: -0.045em; font-variant-numeric: tabular-nums; }
+.title-l { font-family: var(--font-sans); font-size: 32px; line-height: 40px; font-weight: 500; letter-spacing: -0.025em; }
+.title-m { font-family: var(--font-sans); font-size: 24px; line-height: 32px; font-weight: 500; letter-spacing: -0.015em; }
+.title-s { font-family: var(--font-sans); font-size: 18px; line-height: 26px; font-weight: 600; letter-spacing: -0.01em; }
+.body-l { font-family: var(--font-sans); font-size: 18px; line-height: 30px; font-weight: 400; letter-spacing: 0; }
+.body { font-family: var(--font-sans); font-size: 16px; line-height: 26px; font-weight: 400; letter-spacing: 0; }
+.body-s { font-family: var(--font-sans); font-size: 14px; line-height: 22px; font-weight: 400; letter-spacing: 0; }
+.caption { font-family: var(--font-sans); font-size: 12px; line-height: 18px; font-weight: 400; letter-spacing: 0.01em; }
+.mono { font-family: var(--font-mono); font-size: 14px; line-height: 20px; font-weight: 400; letter-spacing: 0; font-variant-numeric: tabular-nums; }
+.mono-label { font-family: var(--font-mono); font-size: 12px; line-height: 16px; font-weight: 500; letter-spacing: 0.04em; font-variant-numeric: tabular-nums; }
+.mono-num { font-family: var(--font-mono); font-size: 20px; line-height: 24px; font-weight: 400; letter-spacing: -0.01em; font-variant-numeric: tabular-nums; }
+.ios-large-title { font-family: var(--font-display); font-size: 34px; line-height: 41px; font-weight: 700; letter-spacing: 0.01em; text-transform: uppercase; }
+.ios-title-1 { font-family: var(--font-sans); font-size: 28px; line-height: 34px; font-weight: 600; letter-spacing: 0; }
+.ios-title-2 { font-family: var(--font-sans); font-size: 22px; line-height: 28px; font-weight: 600; letter-spacing: -0.01em; }
+.ios-headline { font-family: var(--font-sans); font-size: 17px; line-height: 22px; font-weight: 600; letter-spacing: -0.01em; }
+.ios-body { font-family: var(--font-sans); font-size: 17px; line-height: 24px; font-weight: 400; letter-spacing: -0.01em; }
+.ios-callout { font-family: var(--font-sans); font-size: 16px; line-height: 21px; font-weight: 400; letter-spacing: -0.01em; }
+.ios-subhead { font-family: var(--font-sans); font-size: 15px; line-height: 20px; font-weight: 400; letter-spacing: -0.005em; }
+.ios-footnote { font-family: var(--font-sans); font-size: 13px; line-height: 18px; font-weight: 400; letter-spacing: 0; }
+.ios-caption { font-family: var(--font-sans); font-size: 12px; line-height: 16px; font-weight: 400; letter-spacing: 0; }
