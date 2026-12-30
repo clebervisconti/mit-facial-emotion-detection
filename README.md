@@ -77,7 +77,7 @@ A graded notebook run writes one checkpoint per network under `models/checkpoint
 
 ### Aperture studio
 
-[`app/main.py`](app/main.py) is a FastAPI server. The UI in [`app/static/`](app/static/) has eight views: Detect, Dataset, Models, Architecture, Definitions, Configuration, Resources, and Brief.
+[`app/main.py`](app/main.py) is a FastAPI server. The UI in [`app/static/`](app/static/) has eight views: Detect, Dataset, Models, Architecture, Definitions, Configuration, Resources, and Brief. The studio uses CYBERSPHERE v4 tokens, Dark and Light themes, and a remembered theme toggle.
 
 On Detect, the studio finds a frontal face with OpenCV’s Haar cascade, expands the box, resizes the crop to 48×48 in the model’s channel count, and returns happy / sad / neutral / surprise scores. An image whose longest side is at most 96 pixels is treated as an already-cropped face. If no face is found, the full frame is scored and marked unreliable.
 
